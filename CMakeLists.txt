@@ -50,10 +50,6 @@ endif()
 # Link the prebuilt library. Repeating the same REQUIRES here is what makes it
 # link cleanly (no undefined-reference errors), so keep this list in sync with
 # the one above.
-# esp-sr (echo cancellation) is linked into the Korvo-2 library only, and the
-# manifest fetches it only for that board -- so it is appended here, where
-# CONFIG_ values are known, and NOT listed in idf_component_register() above
-# (that runs before menuconfig values exist and would break XIAO builds).
 set(prebuilt_board_requires)
 if(CONFIG_ESP32_S3_KORVO_2_V3_0_BOARD)
     list(APPEND prebuilt_board_requires espressif__esp-sr)
