@@ -47,7 +47,7 @@ Add it to your project's `main/idf_component.yml`:
 
 ```yaml
 dependencies:
-  videosdk/iot-sdk: "^0.4.0"   # 0.4.0 or newer
+  videosdk/iot-sdk: "^0.5.0"   # 0.5.0 or newer
   idf:
     version: ">=5.4.2,<=5.4.4"
 
@@ -62,7 +62,7 @@ Or add it from the terminal:
 ```bash
 cd <your project path>
 
-idf.py add-dependency "videosdk/iot-sdk^0.4.0"    # use this to pin exact version
+idf.py add-dependency "videosdk/iot-sdk^0.5.0"    # use this to pin exact version
 idf.py add-dependency "videosdk/iot-sdk"   # use this to pull the latest version
 ```
 ### 3. Configure (menuconfig)

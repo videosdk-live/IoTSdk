@@ -160,6 +160,9 @@ typedef void (*connection_state_cb_t)(bool connected, void* user);
 // Set the connection-state handler, or pass NULL to clear it. Register it after
 // init() and before the start* calls so you don't miss an early drop.
 void setConnectionStateHandler(connection_state_cb_t cb, void* user);
+// Is the connection up right now? Same state the handler above reports, for apps
+// that would rather poll. False before the first start* call and after leave().
+bool isSignalingConnected(void);
 
 // Leave the room. Stops every direction you started.
 result_t leave();
