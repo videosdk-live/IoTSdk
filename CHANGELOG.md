@@ -2,6 +2,16 @@
 
 All notable changes to the `videosdk/iot-sdk` component.
 
+## v0.5.0
+
+**Release Date**: 28th Nov 2026
+
+- New (Korvo-2): echo cancellation. When the device sends Opus audio, it removes its own speaker's sound from its microphone, so the other side doesn't hear itself back. It isn't available with PCMA or PCMU, so use `AUDIO_CODEC_OPUS` on the Korvo-2. The `audio_call` example now uses Opus.
+- New dependencies: `espressif/esp-sr` for Acoustic Echo Cancellation 
+- Improvement: less noise in the Debug log.
+
+---
+
 ## v0.4.0
 
 **Release Date**: 7th Aug 2026

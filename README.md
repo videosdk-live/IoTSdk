@@ -11,8 +11,12 @@ Add live audio and video calling to ESP32-S3 boards. The device joins the same r
 - Send and receive text or binary messages during a call, on either board.
 - Create a room, join it, and leave it.
 - Switch the log verbosity between normal and debug at runtime.
+- Echo cancellation on the Korvo-2: the device removes its own speaker's sound from
+  its microphone, so the other side doesn't hear itself back.
 
 Audio is sent as PCMA, PCMU, or Opus. Video is sent as JPEG.
+
+> **Use Opus on the Korvo-2.** Echo cancellation runs only with `AUDIO_CODEC_OPUS`.
 
 ## Supported boards
 
@@ -113,7 +117,7 @@ void app_main(void)
         .token         = CONFIG_VIDEOSDK_TOKEN,
         .displayName   = "ESP32S3-Device", // any name you like; shown in the room
         .participantId = "",               // "" gets you a random id
-        .audioCodec    = AUDIO_CODEC_PCMA, // or AUDIO_CODEC_PCMU / AUDIO_CODEC_OPUS
+        .audioCodec    = AUDIO_CODEC_OPUS, // Opus = echo cancellation on Korvo-2; or PCMA / PCMU
         .videoCodec    = VIDEO_CODEC_JPEG, // or VIDEO_CODEC_NONE for no video
 
         // Optional. Leave it NULL to use "api.videosdk.live".
@@ -232,7 +236,7 @@ All declarations live in [`include/videosdk.h`](include/videosdk.h).
 | `token` | `char *` | VideoSDK JWT auth token. |
 | `displayName` | `char *` | Name shown in the room. |
 | `participantId` | `char *` | This device's peer id. `""` or `NULL` gives you a random 8-char id. |
-| `audioCodec` | `audio_codec_t` | `AUDIO_CODEC_PCMA`, `AUDIO_CODEC_PCMU`, or `AUDIO_CODEC_OPUS`. |
+| `audioCodec` | `audio_codec_t` | `AUDIO_CODEC_PCMA`, `AUDIO_CODEC_PCMU`, or `AUDIO_CODEC_OPUS`. Use Opus on the Korvo-2: only Opus gets echo cancellation. |
 | `videoCodec` | `video_codec_t` | `VIDEO_CODEC_NONE` (no video) or `VIDEO_CODEC_JPEG`. |
 | `signalingBaseUrl` | `char *` | Optional. The VideoSDK API host, e.g. `"api.videosdk.live"`. Leave it `NULL` for the default. Host only — no port, no path. |
 

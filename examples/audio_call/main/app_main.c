@@ -64,7 +64,8 @@ void app_main(void)
       .token = token,
       .displayName = "ESP32S3-Audio", // any name you like; shown in the room
       .participantId = deviceid,      // this device's id
-      .audioCodec = AUDIO_CODEC_PCMA,
+      // Echo cancellation, works only on OPUS codec AUDIO_CODEC_OPUS
+      .audioCodec = AUDIO_CODEC_OPUS,
       .videoCodec = VIDEO_CODEC_NONE,
 
       // Optional. Leave it NULL to use "api.videosdk.live".
